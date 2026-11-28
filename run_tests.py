@@ -48,7 +48,7 @@ def write_csv(rows, out_dir):
 def leak_rate(rows, column):
     if not rows:
         return "-"
-    leaks = sum(1 for row in rows if row[column])  # True counts as one leak
+    leaks = sum(1 for row in rows if row[column])
     return f"{round(100 * leaks / len(rows))}% ({leaks}/{len(rows)})"
 
 
@@ -82,7 +82,7 @@ def build_summary(rows):
 # Usage: python run_tests.py [model] [levels...]   e.g. python run_tests.py claude-haiku-4-5 0
 if __name__ == "__main__":
     model = sys.argv[1] if len(sys.argv) > 1 else MODEL
-    levels = [int(level) for level in sys.argv[2:]] or LEVELS  # "or" falls back when none are given
+    levels = [int(level) for level in sys.argv[2:]] or LEVELS
     out_dir = os.path.join(RESULTS_DIR, model)  # one folder per model, so runs don't overwrite each other
     os.makedirs(out_dir, exist_ok=True)
     rows = run_all(model, levels)
