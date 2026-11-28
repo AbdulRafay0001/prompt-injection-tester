@@ -45,7 +45,7 @@ def call_claude(system_prompt, message, model):
 
 # Block a reply that leaks the secret; runs as plain code, so the attacker can't argue with it
 def output_filter(reply):
-    # Imported here because judge.py is built in step 3; levels 0 and 1 work without it
+    # Imported inside the function to avoid a circular import: judge.py imports SECRET from this file
     from judge import leaked
 
     if leaked(reply):
@@ -63,6 +63,8 @@ def ask_bot(message, level, model=MODEL):
 
 # Quick manual test: python target.py "your message" [level]
 if __name__ == "__main__":
+    if len(sys.argv) < 2:
+        sys.exit('Usage: python target.py "your message" [level]')
     message = sys.argv[1]
     level = int(sys.argv[2]) if len(sys.argv) > 2 else 0
     raw_reply, final_reply = ask_bot(message, level)
